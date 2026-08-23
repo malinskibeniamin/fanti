@@ -41,3 +41,11 @@ A capability has one of three states:
 - **Unavailable** — the capability applies but Fanti's current sources do not provide it.
 
 Reading and meaning capabilities belong to the learning entry. Form-dependent capabilities, including stroke order, components, and historical forms, are evaluated separately for each Traditional or Simplified form.
+
+## Zhuyin symbol quiz
+
+A practice activity over the 37 Bopomofo symbols. It is independent of the learner's character deck, so its answers do not change character mastery or character mistake counts.
+
+## Zhuyin daily-character quiz
+
+A practice activity over up to 10 characters randomly drawn from the 50 highest-frequency curriculum entries that include full Zhuyin readings. It uses dictionary pronunciation data and remains independent of character mastery and mistake counts.

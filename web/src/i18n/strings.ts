@@ -1,3 +1,4 @@
+// Copyright 2026 Redpanda Data, Inc.
 // Shared application copy. Each entry is an [English, Traditional, Simplified] triple.
 
 export const STR = {
@@ -280,6 +281,52 @@ export const STR = {
     '混合題型 — 讀音、字義、簡繁辨識與鍵盤輸入。答錯時有導師式解析。',
     '混合题型 — 读音、字义、简繁辨识与键盘输入。答错时有导师式解析。',
   ],
+  zhuyinQuizIntroTxt: [
+    'Match pinyin sounds to Zhuyin symbols. Every round practices all 37 symbols.',
+    '將拼音讀音配對到注音符號。每回合練習全部 37 個符號。',
+    '将拼音读音配对到注音符号。每回合练习全部 37 个符号。',
+  ],
+  zhuyinCharactersIntroTxt: [
+    'Choose the full Zhuyin reading, including tone, for up to 10 common characters.',
+    '為最多 10 個常用字選出包含聲調的完整注音。',
+    '为最多 10 个常用字选出包含声调的完整注音。',
+  ],
+  zhuyinPracticeL: ['Zhuyin practice', '注音練習', '注音练习'],
+  zhuyinSymbolsL: ['Symbols', '符號', '符号'],
+  dailyCharactersL: ['Daily characters', '常用字', '常用字'],
+  selectZhuyinFor: [
+    'Select the Zhuyin for',
+    '選出這個拼音的注音符號：',
+    '选出这个拼音的注音符号：',
+  ],
+  selectZhuyinForCharacter: [
+    'Select the Zhuyin for',
+    '選出這個字的完整注音：',
+    '选出这个字的完整注音：',
+  ],
+  zhuyinCharactersErrorT: [
+    'Could not load daily characters',
+    '無法載入常用字',
+    '无法加载常用字',
+  ],
+  loadingZhuyinCharactersL: [
+    'Loading daily characters',
+    '正在載入常用字',
+    '正在加载常用字',
+  ],
+  zhuyinCharactersUnavailableT: [
+    'Not enough characters yet',
+    '目前字數不足',
+    '目前字数不足',
+  ],
+  zhuyinCharactersUnavailableTxt: [
+    'This quiz needs at least 4 common characters with different Zhuyin readings.',
+    '至少需要四個有不同注音讀音的常用字才能開始測驗。',
+    '至少需要四个有不同注音读音的常用字才能开始测验。',
+  ],
+  scoreL: ['Score', '得分', '得分'],
+  exitQuizL: ['Exit quiz', '退出測驗', '退出测验'],
+  backToQuizOptionsL: ['Back to quiz options', '返回測驗選項', '返回测验选项'],
   qType: ['Type the character', '用鍵盤輸入這個字', '用键盘输入这个字'],
   typeHintKb: [
     'Use your own pinyin / zhuyin keyboard (IME)',
@@ -295,7 +342,7 @@ export const STR = {
     '导师反馈 — 目前免费',
   ],
   startQuizL: ['Start quiz', '開始測驗', '开始测验'],
-  readingSys: ['Show readings as', '讀音顯示', '读音显示'],
+  readingSys: ['Practice with', '練習方式', '练习方式'],
   nextQ: ['Next', '下一題', '下一题'],
   qReading: ['How is this read?', '這個字怎麼讀？', '这个字怎么读？'],
   qMeaning: ['What does it mean?', '這個字是什麼意思？', '这个字是什么意思？'],
