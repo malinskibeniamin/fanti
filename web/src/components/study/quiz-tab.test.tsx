@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 import { QuizTab } from '@/components/study/quiz-tab';
+import { ZY_MAP } from '@/content/discover';
 import {
   QuestionType,
   QuizQuestionSchema,
@@ -31,7 +32,7 @@ vi.mock('@connectrpc/connect-query', () => ({
     mocks.submitSuccess = options?.onSuccess;
     return { isPending: false, mutate: mocks.submit };
   },
-  useQuery: vi.fn(),
+  useQuery: () => ({ data: { dueCards: [] } }),
   useTransport: vi.fn(),
 }));
 vi.mock('@tanstack/react-query', () => ({
@@ -96,4 +97,55 @@ test('records the handwriting grade as the write-question result', async () => {
     screen.queryByRole('button', { name: 'Grade 馬 correct' }),
   ).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Next' })).toBeVisible();
+});
+
+test('starts a dedicated Zhuyin symbol quiz from the reading selector', async () => {
+  const user = userEvent.setup();
+  const onStart = vi.fn();
+  render(
+    <QuizTab
+      quiz={undefined}
+      onQuizChange={vi.fn()}
+      onStart={onStart}
+      onRetry={vi.fn()}
+      startPending={false}
+    />,
+  );
+
+  await user.click(screen.getByRole('button', { name: '注音' }));
+  await user.click(screen.getByRole('button', { name: 'Start quiz' }));
+
+  expect(onStart).not.toHaveBeenCalled();
+  const prompt = screen.getByRole('heading', {
+    name: /Select the Zhuyin for/,
+  });
+  const romanization = prompt.textContent?.replace(
+    'Select the Zhuyin for ',
+    '',
+  );
+  const correctSymbol = ZY_MAP.find((symbol) => symbol.p === romanization)?.z;
+  expect(correctSymbol).toBeDefined();
+
+  const optionButtons = screen.getAllByRole('button', {
+    name: /^[ㄅ-ㄩ]$/u,
+  });
+  expect(optionButtons).toHaveLength(4);
+  const wrongOption = optionButtons.find(
+    (option) => option.textContent !== correctSymbol,
+  );
+  expect(wrongOption).toBeDefined();
+  if (!wrongOption) {
+    throw new Error('Expected a wrong Zhuyin option');
+  }
+
+  await user.click(wrongOption);
+
+  expect(screen.getByText(`Correct answer: ${correctSymbol}`)).toBeVisible();
+  expect(optionButtons.every((option) => option.hasAttribute('disabled'))).toBe(
+    true,
+  );
+
+  await user.click(screen.getByRole('button', { name: 'Next' }));
+
+  expect(screen.getByText('2 / 37')).toBeVisible();
 });

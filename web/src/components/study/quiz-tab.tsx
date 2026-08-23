@@ -14,6 +14,7 @@ import { Chip } from '@/components/fanti/chip';
 import { Volume2 } from '@/components/icons';
 import { StrokePracticeQuiz } from '@/components/study/stroke-practice-quiz';
 import { pickLocalized } from '@/components/study/study-content';
+import { ZhuyinSymbolQuiz } from '@/components/study/zhuyin-symbol-quiz';
 import { Button as UiButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -99,8 +100,8 @@ function QuizIntro({
   startPending: boolean;
 }) {
   const { t } = useLocale();
-  // Display-only preference for how readings show in this session.
   const [readingSystem, setReadingSystem] = useState<ReadingSystem>('pinyin');
+  const [zhuyinQuizStarted, setZhuyinQuizStarted] = useState(false);
 
   const dueQuery = useQuery(StudyService.method.listDueCards, {
     mode: CardMode.CHARACTER,
@@ -114,18 +115,28 @@ function QuizIntro({
     if (startPending) {
       return;
     }
+    if (readingSystem === 'zhuyin' && pool === QuizPool.ALL) {
+      setZhuyinQuizStarted(true);
+      return;
+    }
     onStart(pool);
+  }
+
+  if (zhuyinQuizStarted) {
+    return <ZhuyinSymbolQuiz onExit={() => setZhuyinQuizStarted(false)} />;
   }
 
   return (
     <Card className="flex flex-col items-center gap-3.5 px-5 py-6">
       <div className="font-display text-xl">{t('quizL')}</div>
       <div className="max-w-[420px] text-center text-muted-foreground text-sm leading-normal">
-        {t('quizIntroTxt')}
+        {t(readingSystem === 'zhuyin' ? 'zhuyinQuizIntroTxt' : 'quizIntroTxt')}
       </div>
-      <div className="font-semibold text-[11px] text-accent">
-        {t('tutorFree')}
-      </div>
+      {readingSystem === 'pinyin' ? (
+        <div className="font-semibold text-[11px] text-accent">
+          {t('tutorFree')}
+        </div>
+      ) : null}
       <div className="flex items-center gap-2.5">
         <span className="font-medium text-sm">{t('readingSys')}</span>
         {(
@@ -147,7 +158,7 @@ function QuizIntro({
       <Button size="lg" onClick={() => start(QuizPool.ALL)}>
         {t('startQuizL')}
       </Button>
-      {hasMistakes ? (
+      {hasMistakes && readingSystem === 'pinyin' ? (
         <Button variant="outline" onClick={() => start(QuizPool.WEAK)}>
           {t('mistakesL')}
         </Button>

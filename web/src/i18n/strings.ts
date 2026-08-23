@@ -1,3 +1,4 @@
+// Copyright 2026 Redpanda Data, Inc.
 // Shared application copy. Each entry is an [English, Traditional, Simplified] triple.
 
 export const STR = {
@@ -280,6 +281,19 @@ export const STR = {
     '混合題型 — 讀音、字義、簡繁辨識與鍵盤輸入。答錯時有導師式解析。',
     '混合题型 — 读音、字义、简繁辨识与键盘输入。答错时有导师式解析。',
   ],
+  zhuyinQuizIntroTxt: [
+    'Match pinyin sounds to Zhuyin symbols. Every round practices all 37 symbols.',
+    '將拼音讀音配對到注音符號。每回合練習全部 37 個符號。',
+    '将拼音读音配对到注音符号。每回合练习全部 37 个符号。',
+  ],
+  selectZhuyinFor: [
+    'Select the Zhuyin for',
+    '選出這個拼音的注音符號：',
+    '选出这个拼音的注音符号：',
+  ],
+  scoreL: ['Score', '得分', '得分'],
+  exitQuizL: ['Exit quiz', '退出測驗', '退出测验'],
+  backToQuizOptionsL: ['Back to quiz options', '返回測驗選項', '返回测验选项'],
   qType: ['Type the character', '用鍵盤輸入這個字', '用键盘输入这个字'],
   typeHintKb: [
     'Use your own pinyin / zhuyin keyboard (IME)',
