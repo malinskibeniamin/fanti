@@ -14,7 +14,10 @@ import { Chip } from '@/components/fanti/chip';
 import { Volume2 } from '@/components/icons';
 import { StrokePracticeQuiz } from '@/components/study/stroke-practice-quiz';
 import { pickLocalized } from '@/components/study/study-content';
-import { ZhuyinSymbolQuiz } from '@/components/study/zhuyin-symbol-quiz';
+import {
+  ZhuyinCharacterQuiz,
+  ZhuyinSymbolQuiz,
+} from '@/components/study/zhuyin-symbol-quiz';
 import { Button as UiButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -56,6 +59,7 @@ function scoreLabel(locale: Locale, score: number): string {
 }
 
 type ReadingSystem = 'pinyin' | 'zhuyin';
+type ZhuyinMode = 'characters' | 'symbols';
 
 interface QuizTabProps {
   quiz: Quiz | undefined;
@@ -101,7 +105,8 @@ function QuizIntro({
 }) {
   const { t } = useLocale();
   const [readingSystem, setReadingSystem] = useState<ReadingSystem>('pinyin');
-  const [zhuyinQuizStarted, setZhuyinQuizStarted] = useState(false);
+  const [zhuyinMode, setZhuyinMode] = useState<ZhuyinMode>('symbols');
+  const [activeZhuyinMode, setActiveZhuyinMode] = useState<ZhuyinMode>();
 
   const dueQuery = useQuery(StudyService.method.listDueCards, {
     mode: CardMode.CHARACTER,
@@ -116,29 +121,40 @@ function QuizIntro({
       return;
     }
     if (readingSystem === 'zhuyin' && pool === QuizPool.ALL) {
-      setZhuyinQuizStarted(true);
+      setActiveZhuyinMode(zhuyinMode);
       return;
     }
     onStart(pool);
   }
 
-  if (zhuyinQuizStarted) {
-    return <ZhuyinSymbolQuiz onExit={() => setZhuyinQuizStarted(false)} />;
+  if (activeZhuyinMode === 'symbols') {
+    return <ZhuyinSymbolQuiz onExit={() => setActiveZhuyinMode(undefined)} />;
+  }
+  if (activeZhuyinMode === 'characters') {
+    return (
+      <ZhuyinCharacterQuiz onExit={() => setActiveZhuyinMode(undefined)} />
+    );
   }
 
   return (
     <Card className="flex flex-col items-center gap-3.5 px-5 py-6">
       <div className="font-display text-xl">{t('quizL')}</div>
       <div className="max-w-[420px] text-center text-muted-foreground text-sm leading-normal">
-        {t(readingSystem === 'zhuyin' ? 'zhuyinQuizIntroTxt' : 'quizIntroTxt')}
+        {t(
+          readingSystem === 'pinyin'
+            ? 'quizIntroTxt'
+            : zhuyinMode === 'symbols'
+              ? 'zhuyinQuizIntroTxt'
+              : 'zhuyinCharactersIntroTxt',
+        )}
       </div>
       {readingSystem === 'pinyin' ? (
         <div className="font-semibold text-[11px] text-accent">
           {t('tutorFree')}
         </div>
       ) : null}
-      <div className="flex items-center gap-2.5">
-        <span className="font-medium text-sm">{t('readingSys')}</span>
+      <fieldset className="flex items-center gap-2.5">
+        <legend className="font-medium text-sm">{t('readingSys')}</legend>
         {(
           [
             ['pinyin', t('pinyinL')],
@@ -154,7 +170,29 @@ function QuizIntro({
             {label}
           </Chip>
         ))}
-      </div>
+      </fieldset>
+      {readingSystem === 'zhuyin' ? (
+        <fieldset className="flex flex-wrap items-center justify-center gap-2.5">
+          <legend className="font-medium text-sm">
+            {t('zhuyinPracticeL')}
+          </legend>
+          {(
+            [
+              ['symbols', t('zhuyinSymbolsL')],
+              ['characters', t('dailyCharactersL')],
+            ] as const
+          ).map(([value, label]) => (
+            <Chip
+              key={value}
+              selected={zhuyinMode === value}
+              onClick={() => setZhuyinMode(value)}
+              className="min-h-8 px-3 text-xs"
+            >
+              {label}
+            </Chip>
+          ))}
+        </fieldset>
+      ) : null}
       <Button size="lg" onClick={() => start(QuizPool.ALL)}>
         {t('startQuizL')}
       </Button>
