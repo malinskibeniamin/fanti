@@ -13,7 +13,7 @@ require (
 	github.com/longbridgeapp/opencc v0.3.13
 	github.com/pressly/goose/v3 v3.27.2
 	github.com/rs/cors v1.11.1
-	golang.org/x/text v0.37.0
+	golang.org/x/text v0.39.0
 	google.golang.org/genproto/googleapis/api v0.0.0-20260706201446-f0a921348800
 	google.golang.org/protobuf v1.36.11
 )
